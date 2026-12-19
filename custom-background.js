@@ -235,12 +235,19 @@ function backgroundControls(design) {
   }
 
   let list = backgroundCatalog;
-  if (libraryGroup === '禅意与光晕') list = list.filter(name => backgroundPalettes[name]);
-  else if (libraryGroup === '纹样背景') list = list.filter(name => !backgroundPalettes[name] && !['纯色', '渐变', ...wordsOnBackground].includes(name));
+  if (libraryGroup === '禅意与光晕') list = list.filter(name => backgroundPalettes[name] || Object.hasOwn(photoBackgrounds, name));
+  else if (libraryGroup === '纹样背景') list = list.filter(name => !backgroundPalettes[name] && !Object.hasOwn(photoBackgrounds, name) && !['纯色', '渐变', ...wordsOnBackground].includes(name));
   else if (libraryGroup === '单字背景') list = wordsOnBackground;
   const panel = section(`背景选择 · ${backgroundCatalog.length}`);
   swatchGrid(panel, list, 'bg');
   if (design.bg === customBackgroundType) return;
+  if (Object.hasOwn(photoBackgrounds, design.bg)) {
+    design.photoTint ??= '#f4aed2';
+    design.photoTintStrength ??= 0;
+    color(panel, '色调', 'photoTint');
+    range(panel, '色调强度', 'photoTintStrength', 0, 100);
+    return;
+  }
   color(panel, '背景底色', 'bgColor');
   if (design.bg === '渐变' || backgroundPalettes[design.bg]) color(panel, '渐变终点', 'bgEnd');
   if (backgroundPalettes[design.bg]) color(panel, '光晕颜色', 'bgAccent');

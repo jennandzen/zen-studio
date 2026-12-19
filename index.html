@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I 🪷 ZEN</title><meta name="description" content="自己的颜色，自己的 ZEN。字样与人物头像编辑器。"><link rel="stylesheet" href="style.css?v=7"></head><body><div class="window"><header><button id="home-logo" aria-label="冥想计时" class="brand"><span>I</span><img id="brand-lotus" alt="莲花"> ZEN</button><div class="language"><button id="globe" aria-label="选择语言">◎</button><div id="languages" hidden><button data-lang="zh">简体中文</button><button data-lang="tw">繁體中文</button><button data-lang="en">English</button></div></div></header><main><div class="page-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><section id="home"><div class="choices"><button class="choice" data-mode="text" aria-label="选择字样头像"><canvas id="home-text" width="700" height="700"></canvas></button><button class="choice" data-mode="person" aria-label="选择人物头像"><canvas id="home-person" width="700" height="700"></canvas></button></div><button id="start" disabled class="raised">START</button><p id="choose-hint" role="status">选择左边或右边，开始创作</p><div class="author">@Jennifer Qin</div></section><section id="editor" hidden><aside><nav id="tabs"></nav><div id="controls"></div><div class="panel-actions"><button id="cancel" class="raised">返回</button><button id="confirm" class="raised">确认</button></div></aside><section class="stage"><div class="stage-tools"><button id="undo" class="raised" aria-label="撤销">↶</button><button id="go-home" class="raised" aria-label="返回首页">⌂</button></div><div class="canvas-wrap"><canvas id="art" width="900" height="900" aria-label="头像编辑预览"></canvas></div><button id="export" class="raised">导出 PNG</button><p class="hint" id="stage-hint">点击装饰即可选中，拖动调整位置</p></section></section>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I 🪷 ZEN</title><meta name="description" content="自己的颜色，自己的 ZEN。字样与人物头像编辑器。"><link rel="stylesheet" href="style.css?v=8"></head><body><div class="window"><header><button id="home-logo" aria-label="冥想计时" class="brand"><span>I</span><img id="brand-lotus" alt="莲花"> ZEN</button><div class="language"><button id="globe" aria-label="选择语言">◎</button><div id="languages" hidden><button data-lang="zh">简体中文</button><button data-lang="tw">繁體中文</button><button data-lang="en">English</button></div></div></header><main><div class="page-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><section id="home"><div class="choices"><button class="choice" data-mode="text" aria-label="选择字样头像"><canvas id="home-text" width="700" height="700"></canvas></button><button class="choice" data-mode="person" aria-label="选择人物头像"><canvas id="home-person" width="700" height="700"></canvas></button></div><button id="start" disabled class="raised">START</button><p id="choose-hint" role="status">选择左边或右边，开始创作</p><div class="author">@Jennifer Qin</div></section><section id="editor" hidden><aside><nav id="tabs"></nav><div id="controls"></div><div class="panel-actions"><button id="cancel" class="raised">返回</button><button id="confirm" class="raised">确认</button></div></aside><section class="stage"><div class="stage-tools"><button id="undo" class="raised" aria-label="撤销">↶</button><button id="go-home" class="raised" aria-label="返回首页">⌂</button></div><div class="canvas-wrap"><canvas id="art" width="900" height="900" aria-label="头像编辑预览"></canvas></div><button id="export" class="raised">导出 PNG</button><p class="hint" id="stage-hint">点击装饰即可选中，拖动调整位置</p></section></section>
 <section id="meditation" aria-label="冥想计时" hidden>
   <h1 class="meditation-title"><span>I</span><span>Keep it</span><span>zen</span></h1>
   <div class="meditation-plant">
@@ -21,15 +21,26 @@
     <span id="meditation-status" class="sr-only" role="status"></span>
   </div>
   <div class="meditation-music">
-    <div id="music-panel" hidden>
-      <strong>Meditation Impromptu 01</strong>
-      <button id="music-play" class="raised" type="button">播放</button>
-      <label><span id="music-volume-label">音量</span> <input id="music-volume" type="range" min="0" max="1" step=".05" value=".55"></label>
-      <small><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100163">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-      <p id="music-error" role="status" hidden></p>
+    <div id="music-panel" role="region" aria-label="音乐播放器" hidden>
+      <div class="music-titlebar"><span aria-hidden="true">🪷</span><button id="music-close" type="button" aria-label="收起播放器">×</button></div>
+      <div class="music-panel-body">
+        <div class="music-track">
+          <img class="music-cover" src="assets/meditation-cover.jpg" alt="" width="56" height="56" loading="lazy">
+          <div><strong>Meditation Impromptu 01</strong><small><a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100163">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></div>
+          <span id="music-time" class="music-lcd">0:00 / 3:32</span>
+        </div>
+        <div class="music-progress"><span id="music-meter" aria-hidden="true"></span><input id="music-seek" type="range" min="0" max="1000" value="0" aria-label="播放进度" disabled></div>
+        <div class="music-controls">
+          <button id="music-play" class="raised" type="button" aria-label="播放">▶</button>
+          <button id="music-stop" class="raised" type="button" aria-label="停止">■</button>
+          <button id="music-loop" class="raised" type="button" aria-label="循环" aria-pressed="true">↻</button>
+          <label><span id="music-volume-label">音量</span> <input id="music-volume" type="range" min="0" max="1" step=".05" value=".55"></label>
+        </div>
+        <p id="music-error" role="status" hidden></p>
+      </div>
     </div>
     <button id="music-toggle" type="button" aria-label="音乐" aria-expanded="false" aria-controls="music-panel"><img src="assets/meditation-music.png" alt=""></button>
     <audio id="meditation-audio" src="assets/meditation-impromptu-01.mp3" preload="none" loop></audio>
   </div>
 </section>
-</main></div><div id="status" role="status" aria-live="polite">正在准备素材…</div><script src="mask.js?v=5" defer></script><script src="catalog.js?v=7" defer></script><script src="app.js?v=7" defer></script><script src="custom-background.js?v=7" defer></script><script src="meditation.js?v=6" defer></script></body></html>
+</main></div><div id="status" role="status" aria-live="polite">正在准备素材…</div><script src="mask.js?v=5" defer></script><script src="catalog.js?v=8" defer></script><script src="app.js?v=8" defer></script><script src="custom-background.js?v=8" defer></script><script src="meditation.js?v=7" defer></script></body></html>

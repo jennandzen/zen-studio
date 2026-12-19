@@ -8,6 +8,12 @@
   const musicToggle = $('#music-toggle');
   const musicPanel = $('#music-panel');
   const play = $('#music-play');
+  const stopMusic = $('#music-stop');
+  const loop = $('#music-loop');
+  const close = $('#music-close');
+  const seek = $('#music-seek');
+  const meter = $('#music-meter');
+  const clock = $('#music-time');
   const audio = $('#meditation-audio');
   const volume = $('#music-volume');
   const error = $('#music-error');
@@ -15,6 +21,11 @@
     zh: ['冥想计时', '分钟', '秒', '开始', '暂停', '继续', '重置', '音乐', '播放', '音量', '倒计时结束', '音频暂时无法播放'],
     tw: ['冥想計時', '分鐘', '秒', '開始', '暫停', '繼續', '重置', '音樂', '播放', '音量', '倒數計時結束', '音訊暫時無法播放'],
     en: ['Meditation timer', 'Minutes', 'Seconds', 'Start', 'Pause', 'Resume', 'Reset', 'Music', 'Play', 'Volume', 'Countdown complete', 'Audio is temporarily unavailable']
+  };
+  const musicLabels = {
+    zh: ['音乐播放器', '收起播放器', '停止', '循环', '播放进度'],
+    tw: ['音樂播放器', '收起播放器', '停止', '循環', '播放進度'],
+    en: ['Music player', 'Close player', 'Stop', 'Loop', 'Playback position']
   };
   const words = () => labels[lang];
   const pad = number => String(number).padStart(2, '0');
@@ -48,7 +59,14 @@
     reset.textContent = resetLabel;
     musicToggle.setAttribute('aria-label', music);
     musicToggle.classList.toggle('playing', !audio.paused);
-    play.textContent = audio.paused ? playLabel : pause;
+    play.textContent = audio.paused ? '▶' : 'Ⅱ';
+    play.setAttribute('aria-label', audio.paused ? playLabel : pause);
+    const [playerLabel, closeLabel, stopLabel, loopLabel, seekLabel] = musicLabels[lang];
+    musicPanel.setAttribute('aria-label', playerLabel);
+    close.setAttribute('aria-label', closeLabel);
+    stopMusic.setAttribute('aria-label', stopLabel);
+    loop.setAttribute('aria-label', loopLabel);
+    seek.setAttribute('aria-label', seekLabel);
     $('#music-volume-label').textContent = volumeLabel;
   }
 
@@ -142,6 +160,32 @@
   bindWheel(seconds, 60);
 
   audio.volume = Number(volume.value);
+  const fmt = time => `${Math.floor(time / 60)}:${pad(Math.floor(time % 60))}`;
+  function renderPlayback() {
+    const total = audio.duration;
+    const available = Number.isFinite(total) && total > 0;
+    seek.disabled = !available;
+    if (!available) return;
+    const progress = Math.max(0, Math.min(1, audio.currentTime / total));
+    clock.textContent = `${fmt(audio.currentTime)} / ${fmt(total)}`;
+    seek.value = Math.round(progress * 1000);
+    seek.setAttribute('aria-valuetext', clock.textContent);
+    meter.style.width = `${progress * 100}%`;
+  }
+  ['loadedmetadata', 'durationchange', 'timeupdate', 'seeked'].forEach(event => audio.addEventListener(event, renderPlayback));
+  seek.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value) / 1000 * audio.duration;
+    renderPlayback();
+  });
+  stopMusic.addEventListener('click', () => {
+    audio.pause();
+    if (audio.readyState) audio.currentTime = 0;
+    renderPlayback();
+  });
+  loop.addEventListener('click', () => {
+    audio.loop = !audio.loop;
+    loop.setAttribute('aria-pressed', String(audio.loop));
+  });
   volume.addEventListener('input', () => { audio.volume = Number(volume.value); });
   audio.addEventListener('play', render);
   audio.addEventListener('pause', render);
@@ -159,9 +203,18 @@
       error.hidden = false;
     }
   });
-  musicToggle.addEventListener('click', () => {
-    musicPanel.hidden = !musicPanel.hidden;
-    musicToggle.setAttribute('aria-expanded', String(!musicPanel.hidden));
+  function setMusicPanel(open) {
+    musicPanel.hidden = !open;
+    musicToggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      audio.preload = 'metadata';
+      renderPlayback();
+    }
+  }
+  musicToggle.addEventListener('click', () => setMusicPanel(musicPanel.hidden));
+  close.addEventListener('click', () => {
+    setMusicPanel(false);
+    musicToggle.focus();
   });
   $('#home-logo').addEventListener('click', event => {
     event.preventDefault();
