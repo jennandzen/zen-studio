@@ -55,30 +55,30 @@ main { position: relative; }
 .leaf-control:hover { color: #223618; background: #fff6; }
 #meditation-start { left: 28%; }
 #meditation-reset { left: 72%; }
-.meditation-music { position: absolute; right: 1.5%; bottom: .5rem; z-index: 2; }
-#music-toggle { width: clamp(3.5rem, 7vw, 6.4rem); height: auto; padding: 0; background: transparent; border: 0; }
+.meditation-music { position: absolute; right: 1.5%; bottom: .35rem; z-index: 2; }
+#music-toggle { width: 2.75rem; height: auto; padding: 0; background: transparent; border: 0; }
 #music-toggle img { display: block; width: 100%; height: auto; }
 #music-toggle.playing { filter: drop-shadow(0 0 7px #ec5295b0); }
 #music-panel {
-  position: absolute; left: 0; bottom: calc(100% + .3rem); width: clamp(17rem, 34vw, 29rem);
+  position: absolute; right: 0; bottom: calc(100% + .25rem); width: min(18rem, 84vw);
   color: #302831; background: #fff4f8; border: 1px solid #594954;
   box-shadow: inset 1px 1px #fff, 2px 2px #9b758a;
 }
-.music-titlebar { min-height: 30px; padding: 3px 4px 3px 9px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #65575d; background: linear-gradient(#dff9ed,#a9deca); font: 17px/1 system-ui,sans-serif; }
+.music-titlebar { min-height: 24px; padding: 2px 4px 2px 7px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #65575d; background: linear-gradient(#dff9ed,#a9deca); font: 15px/1 system-ui,sans-serif; }
 .music-titlebar button,.music-controls button { border: 1px solid #806676; color: #3f303c; background: linear-gradient(#fff8fc,#edbdd5); box-shadow: inset 1px 1px #fff, inset -1px -1px #cf96b0, 1px 1px #976d84; border-radius: 2px; }
-#music-close { width: 24px; height: 22px; padding: 0; font: 16px/1 system-ui,sans-serif; }
-.music-panel-body { padding: 9px; background: linear-gradient(#fff0f6,#f7d4e4); }
-.music-track { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .5rem; }
-.music-cover { display: block; width: clamp(40px,11vw,56px); height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid #7b626f; box-shadow: 1px 1px #fff; }
-.music-track strong { display: block; font: 700 clamp(.625rem,2.9vw,.875rem)/1.2 Menlo,monospace; }
-.music-track small { display: block; margin-top: 4px; color: #6d5364; font: .625rem/1.25 system-ui,sans-serif; }
+#music-close { width: 22px; height: 20px; padding: 0; font: 16px/1 system-ui,sans-serif; }
+.music-panel-body { padding: 6px; background: linear-gradient(#fff0f6,#f7d4e4); }
+.music-track { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .35rem; }
+.music-cover { display: block; width: 36px; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid #7b626f; box-shadow: 1px 1px #fff; }
+.music-track strong { display: block; font: 700 .625rem/1.18 Menlo,monospace; }
+.music-track small { display: block; margin-top: 3px; color: #6d5364; font: .5625rem/1.15 system-ui,sans-serif; }
 .music-lcd { background: #332235; border: 1px solid #211823; box-shadow: inset 0 2px #1e1722; color: #d8ffda; padding: 6px 5px; font: 700 clamp(.5625rem,2.6vw,.75rem)/1 Monaco,monospace; white-space: nowrap; }
-.music-progress { position: relative; margin: 8px 0; height: 13px; border: 1px solid #9a7d8b; background: #fff9fc; box-shadow: inset 1px 1px #b797a7; }
+.music-progress { position: relative; margin: 6px 0; height: 10px; border: 1px solid #9a7d8b; background: #fff9fc; box-shadow: inset 1px 1px #b797a7; }
 #music-meter { display: block; height: 100%; width: 0; background: repeating-linear-gradient(90deg,#cc72a6 0 8px,#fff5fa 8px 10px); }
-#music-seek { position: absolute; top: 50%; left: 0; translate: 0 -50%; width: 100%; height: 26px; opacity: 0; margin: 0; cursor: pointer; }
+#music-seek { position: absolute; top: 50%; left: 0; translate: 0 -50%; width: 100%; height: 21px; opacity: 0; margin: 0; cursor: pointer; }
 .music-progress:focus-within { outline: 2px solid #72506b; outline-offset: 2px; }
 .music-controls { display: flex; align-items: center; gap: 6px; }
-.music-controls button { min-width: 32px; height: 30px; padding: 0 6px; font: 700 .8125rem/1 Monaco,monospace; }
+.music-controls button { min-width: 29px; height: 26px; padding: 0 5px; font: 700 .75rem/1 Monaco,monospace; }
 #music-play,#music-loop[aria-pressed=true] { background: linear-gradient(#edfff4,#bfe8d4); box-shadow: inset 1px 1px #fff,inset -1px -1px #87af99,1px 1px #748c7d; }
 .music-controls label { display: flex; align-items: center; gap: 4px; margin-left: auto; font-size: .75rem; white-space: nowrap; }
 .music-controls label input { width: clamp(38px,15vw,65px); accent-color: #a94c83; }
@@ -90,11 +90,16 @@ main { position: relative; }
   .meditation-title { justify-self: center; display: flex; align-items: baseline; gap: .25em; font-size: clamp(1.8rem, 8vw, 4rem); }
   .meditation-plant { width: min(100%, 470px); }
   .meditation-music { position: relative; right: auto; bottom: auto; justify-self: end; display: grid; justify-items: end; gap: .3rem; }
-  #music-panel { position: static; width: min(29rem, 84vw); }
+  #music-panel { position: static; width: min(17rem, 84vw); }
 }
 @media (min-width: 761px) {
-  .meditation-music { left: 1.5%; right: auto; }
+  #meditation:has(#music-panel:not([hidden])) { padding-bottom: 11.5rem; }
+  #meditation:has(#music-panel:not([hidden])) .meditation-plant { width: min(100%, max(150px, calc(100dvh - 310px)), 740px); }
   .stage .canvas-wrap { width: min(100%, calc(100dvh - 255px)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  body, #art { cursor: url('assets/zen-cursor.png') 5 1, auto; }
+  button, a, select, input[type=color], input[type=range], #music-seek { cursor: url('assets/zen-cursor.png') 5 1, pointer; }
 }
 .custom-background-controls .actions { margin: .7rem 0; }
 .custom-background-field { display: grid; gap: .4rem; margin: .8rem 0; }

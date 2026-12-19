@@ -1,13 +1,22 @@
 /* Original reusable print artwork, inspired by researched Y2K / McBling / coquette directions. */
-const photoBackgrounds = {'彩雾冥想': 'aura-mist.jpg', '莲叶漩涡': 'lotus-spiral.jpg'};
+const photoBackgrounds = {'彩雾冥想': 'aura-mist.jpg', '莲叶漩涡': 'lotus-spiral.jpg', '莲花佛像': 'lotus-buddha.png'};
 const photoBackgroundImages = new Map();
 function paintPhotoBackground(g, size, design) {
   if (!Object.hasOwn(photoBackgrounds, design.bg)) return false;
   const image = photoBackgroundImages.get(design.bg);
   g.save();
-  g.fillStyle = '#f5e7ee';
+  if (design.bg === '莲花佛像') {
+    const mist = g.createRadialGradient(size*.53,size*.41,0,size*.5,size*.5,size*.73);
+    mist.addColorStop(0,'#fffdf5');
+    mist.addColorStop(.57,'#f5dbe7');
+    mist.addColorStop(1,'#cbe8de');
+    g.fillStyle = mist;
+  } else g.fillStyle = '#f5e7ee';
   g.fillRect(0, 0, size, size);
-  if (image) g.drawImage(image, 0, 0, size, size);
+  if (image) {
+    if (design.bg === '莲花佛像') g.drawImage(image, size*.04, size*.09, size*.92, size*.92);
+    else g.drawImage(image, 0, 0, size, size);
+  }
   if (design.photoTintStrength > 0) {
     g.globalCompositeOperation = 'color';
     g.globalAlpha = design.photoTintStrength / 100;
