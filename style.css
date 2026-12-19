@@ -55,12 +55,16 @@ main { position: relative; }
 .leaf-control:hover { color: #223618; background: #fff6; }
 #meditation-start { left: 28%; }
 #meditation-reset { left: 72%; }
-.meditation-music { position: absolute; right: 1.5%; bottom: .35rem; z-index: 2; }
-#music-toggle { width: 2.75rem; height: auto; padding: 0; background: transparent; border: 0; }
+.meditation-music {
+  position: fixed; z-index: 5;
+  right: max(1.5rem, calc(env(safe-area-inset-right) + 1rem));
+  bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+}
+#music-toggle { display: block; width: 3.5rem; height: auto; padding: 0; background: transparent; border: 0; }
 #music-toggle img { display: block; width: 100%; height: auto; }
 #music-toggle.playing { filter: drop-shadow(0 0 7px #ec5295b0); }
 #music-panel {
-  position: absolute; right: 0; bottom: calc(100% + .25rem); width: min(18rem, 84vw);
+  position: absolute; right: 0; bottom: calc(100% + .35rem); width: min(18rem, calc(100vw - 3rem));
   color: #302831; background: #fff4f8; border: 1px solid #594954;
   box-shadow: inset 1px 1px #fff, 2px 2px #9b758a;
 }
@@ -89,12 +93,11 @@ main { position: relative; }
   #meditation { grid-template-columns: 1fr; padding: 0 0 .5rem; gap: .6rem; }
   .meditation-title { justify-self: center; display: flex; align-items: baseline; gap: .25em; font-size: clamp(1.8rem, 8vw, 4rem); }
   .meditation-plant { width: min(100%, 470px); }
-  .meditation-music { position: relative; right: auto; bottom: auto; justify-self: end; display: grid; justify-items: end; gap: .3rem; }
-  #music-panel { position: static; width: min(17rem, 84vw); }
+  .meditation-music { right: max(1.25rem, calc(env(safe-area-inset-right) + .6rem)); }
+  #music-toggle { width: 3.1rem; }
+  #music-panel { width: min(17rem, calc(100vw - 2.5rem)); }
 }
 @media (min-width: 761px) {
-  #meditation:has(#music-panel:not([hidden])) { padding-bottom: 11.5rem; }
-  #meditation:has(#music-panel:not([hidden])) .meditation-plant { width: min(100%, max(150px, calc(100dvh - 310px)), 740px); }
   .stage .canvas-wrap { width: min(100%, calc(100dvh - 255px)); }
 }
 @media (hover: hover) and (pointer: fine) {
@@ -112,5 +115,10 @@ main { position: relative; }
   border: 2px inset #ead7e2;
   color: inherit;
   font: inherit;
+}
+.accessory-draft .custom-background-field { margin: .25rem 0 .6rem; }
+.custom-background-field input[type=text] {
+  width: 100%; min-height: 2.35rem; padding: .38rem .65rem;
+  background: #fff8fb; border: 2px inset #ead7e2;
 }
 .custom-background-field textarea:focus-visible { outline: 3px solid #db3286; outline-offset: 3px; }

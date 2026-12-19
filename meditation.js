@@ -216,6 +216,9 @@
     setMusicPanel(false);
     musicToggle.focus();
   });
+  document.addEventListener('pointerdown', event => {
+    if (!page.hidden && !musicPanel.hidden && !event.target.closest('.meditation-music')) setMusicPanel(false);
+  });
   $('#home-logo').addEventListener('click', event => {
     event.preventDefault();
     if (!page.hidden) {

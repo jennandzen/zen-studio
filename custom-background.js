@@ -46,19 +46,19 @@ function customPhoto(src) {
   return customPhotoCache.get(src);
 }
 
-async function prepareCustomPhoto(file) {
+async function prepareCustomPhoto(file, maxEdge = 1536, maxLength = 1050000) {
   if (!file.type.startsWith('image/')) throw new Error('Expected an image');
   const objectUrl = URL.createObjectURL(file);
   try {
     const image = await loadImage(objectUrl);
-    let edge = 1536;
+    let edge = maxEdge;
     // Keep two saved designs within the browser's local storage budget.
-    while (edge >= 640) {
+    while (edge >= Math.min(480, maxEdge)) {
       const ratio = Math.min(1, edge / Math.max(image.width, image.height));
       const resized = canvas(Math.max(1, Math.round(image.width * ratio)), Math.max(1, Math.round(image.height * ratio)));
       resized.getContext('2d').drawImage(image, 0, 0, resized.width, resized.height);
       const data = resized.toDataURL('image/webp', .83);
-      if (data.length <= 1050000) return data;
+      if (data.length <= maxLength) return data;
       edge = Math.floor(edge * .8);
     }
     throw new Error('Encoded image is too large');
